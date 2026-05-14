@@ -66,7 +66,7 @@ vector<float> calculateCommissions(const vector<float>& prices, float rate) {
     return commissions;
 }
 
-void createFile(string fileName, const vector<float>& prices, const vector<float>& commissions) {
+void createFile(string fileName, const vector<float>& prices, const vector<float>& commissions, float rate) {
     /*
     Description: Creates a file of the specified name and adds two columns for the price and commission value
     Input: A string for a filename, a vector of the prices, a vector of the commissions
@@ -75,12 +75,16 @@ void createFile(string fileName, const vector<float>& prices, const vector<float
 
     ofstream file(fileName); // opens the file for writing
 
+    file << "Sales commission at " << rate << "%" << endl; // Adds a table header
     file << "Price\tCommission\n"; // Adds column headers
 
     // Loops through each of the prices and commissions and input them into the table
     for (int i = 0; i < prices.size(); i++) {
         file << prices[i] << "\t" << commissions[i] << endl;
     }
+
+    file << "-------------" << endl;
+    file << sum(prices) << "\t" << sum(commissions) << endl; // Adds the totals
 
     file.close(); // closes the file
 }
@@ -100,7 +104,7 @@ int main() {
     vector<float> commissions = calculateCommissions(prices, commissionRate);
 
     // Creates and stores the data in the output file
-    createFile(outputFile, prices, commissions);
+    createFile(outputFile, prices, commissions, commissionRate);
 
     return 0;
 }
